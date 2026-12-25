@@ -15,8 +15,8 @@
   <meta property="og:image:alt" content="Purple Android robot above three layers">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="script.js"></script>
+  <link rel="stylesheet" href="style.css?v=contact-1">
+  <script defer src="script.js?v=contact-1"></script>
 </head>
 <body>
 <canvas id="kotlin-network" aria-hidden="true"></canvas>
@@ -216,26 +216,30 @@
 
           <!-- Right Column: Form -->
           <div class="contact-form-container">
-              <form id="contact-form" action="#" method="POST">
+              <form id="contact-form" action="https://formsubmit.co/klearxos.xlioumphs@gmail.com" method="POST">
+                  <input type="hidden" name="_subject" value="New message from my Android portfolio">
+                  <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
                   <div class="form-group">
                       <label for="name">NAME.REQUIRED</label>
-                      <input type="text" id="name" name="name" placeholder="Your name" required>
+                      <input type="text" id="name" name="name" autocomplete="name" maxlength="100" placeholder="Your name" required>
                   </div>
                   <div class="form-group">
                       <label for="email">EMAIL.REQUIRED</label>
-                      <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+                      <input type="email" id="email" name="email" autocomplete="email" maxlength="254" placeholder="your.email@example.com" required>
                   </div>
                   <div class="form-group">
                       <label for="subject">SUBJECT.OPTIONAL</label>
-                      <input type="text" id="subject" name="subject" placeholder="Project discussion">
+                      <input type="text" id="subject" name="subject" maxlength="160" placeholder="Project discussion">
                   </div>
                   <div class="form-group">
                       <label for="message">MESSAGE.REQUIRED</label>
-                      <textarea id="message" name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+                      <textarea id="message" name="message" maxlength="5000" rows="5" placeholder="Tell me about your project..." required></textarea>
                   </div>
-                  <button type="submit" class="cta-button send-btn">
-                      <svg aria-hidden="true"><use href="#send"/></svg> SEND MESSAGE
+                  <p class="contact-note" id="contact-note"><a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer">FormSubmit</a> forwards your message to my inbox and keeps a copy for 30 days.</p>
+                  <button type="submit" class="cta-button send-btn" aria-describedby="contact-note">
+                      <svg aria-hidden="true"><use href="#send"/></svg> <span>SEND MESSAGE</span>
                   </button>
+                  <div id="contact-status" role="status" aria-live="polite" aria-atomic="true"></div>
               </form>
           </div>
       </div>

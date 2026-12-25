@@ -85,18 +85,77 @@ resumeButton.addEventListener('click', () => {
   }, motion.matches ? 0 : 300);
 });
 
-// --- Contact Form Submission ---
+// The form's regular POST action is also the fallback when JavaScript is unavailable.
 const contactForm = document.getElementById('contact-form');
-if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
-        e.preventDefault(); // Prevent the default form submission (page reload)
+if (contactForm && window.fetch && window.AbortController) {
+  const button = contactForm.querySelector('button[type="submit"]');
+  const label = button.querySelector('span');
+  const status = document.getElementById('contact-status');
+  const emailLink = document.querySelector('#contact a[href^="mailto:"]');
+  const fields = Array.from(contactForm.querySelectorAll('.form-group input, textarea'));
+  const endpoint = new URL(contactForm.action);
+  endpoint.pathname = '/ajax' + endpoint.pathname;
+  let sending = false;
 
-        // Here you would typically send the form data to a backend or a service like EmailJS
+  function report(state, message) {
+    status.dataset.state = state;
+    status.textContent = message;
+    if (state === 'error') {
+      const link = document.createElement('a');
+      link.href = emailLink.href;
+      link.textContent = 'Email me directly';
+      status.append(' ', link);
+    }
+  }
 
-        // For now, we'll just show a confirmation and reset the form
-        alert('Thank you for your message! I will get back to you shortly.');
-        contactForm.reset();
-    });
+  contactForm.addEventListener('input', event => {
+    event.target.setCustomValidity('');
+    if (!sending) report('', '');
+  });
+
+  contactForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (sending || contactForm.elements.namedItem('_honey').value) return;
+    for (const field of fields) {
+      field.setCustomValidity(field.required && !field.value.trim() ? 'Please fill out this field.' : '');
+    }
+    if (!contactForm.reportValidity()) return;
+    const body = Object.fromEntries(new FormData(contactForm));
+    for (const field of fields) body[field.name] = body[field.name].trim();
+
+    sending = true;
+    button.disabled = true;
+    label.textContent = 'SENDING…';
+    fields.forEach(field => { field.readOnly = true; });
+    report('pending', 'Submitting your message…');
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    try {
+      const response = await fetch(endpoint.href, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        credentials: 'omit',
+        body: JSON.stringify(body),
+        signal: controller.signal
+      });
+      if (!response.ok) throw new Error('Form service rejected the request');
+      const result = await response.json();
+      const confirmationNeeded = /activat|confirm (your|the) (form|email)|captcha|verif(y|ication)/i.test(result.message || '');
+      if (confirmationNeeded || (result.success !== true && result.success !== 'true')) {
+        throw new Error('Submission was not confirmed');
+      }
+      contactForm.reset();
+      report('success', 'Thanks! Your message was accepted for delivery.');
+    } catch {
+      report('error', 'I couldn’t confirm your submission. Your text is still here.');
+    } finally {
+      clearTimeout(timeout);
+      fields.forEach(field => { field.readOnly = false; });
+      label.textContent = 'SEND MESSAGE';
+      button.disabled = false;
+      sending = false;
+    }
+  });
 }
 document.getElementById('year').textContent = Math.max(2026, new Date().getFullYear());
 

@@ -426,3 +426,11 @@ article .profile-link svg { width:24px; height:24px }
 #kotlin-toggle:hover { color:var(--link); background:#242039 }
 #kotlin-toggle svg { margin:0; width:20px; height:20px; transform:none }
 @media(max-width:480px){ footer .line { flex-direction:column; row-gap:0 } }
+
+/* Contact delivery */
+#contact-form .contact-note { margin:0 0 14px; font-size:13px; line-height:1.55; color:var(--text) }
+#contact-form .contact-note a, #contact-status a { color:var(--link); text-decoration:underline; text-underline-offset:3px }
+#contact-form .send-btn:disabled { opacity:.76; cursor:wait; transform:none }
+#contact-status { font-size:15px; line-height:1.55; color:var(--heading); overflow-wrap:anywhere }
+#contact-status:not(:empty) { margin-top:14px }
+#contact-status[data-state="error"] { color:#ffc6cd }
