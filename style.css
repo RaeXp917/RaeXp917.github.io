@@ -214,7 +214,7 @@ footer details a { text-decoration: underline; display: inline }
     padding:60px 20px;
     text-align:center;
     font:16px/1.7 Poppins,sans-serif;
-    background:var(--surface);
+    background:transparent;
 }
 .section-title { margin-top:.83em;letter-spacing:normal;line-height:1.7 }
 .section-title { 
@@ -404,3 +404,25 @@ footer details a { text-decoration: underline; display: inline }
     #resume .resume-actions { flex-direction:row }
     #resume .resume-actions .cta-button { margin:6px; width:auto; font-size:14px; padding:10px 12px }
 }
+
+/* Kotlin network and social links */
+.intro:before{content:"";position:absolute;z-index:-1;pointer-events:none;top:-18%;bottom:-18%;left:-11%;right:-6%;background:radial-gradient(ellipse at 42% 52%,rgba(10,10,20,.78) 15%,rgba(10,10,20,.48) 46%,transparent 72%)}
+h1,h2,h3,p,dd,dt,summary,.line,a,.label{text-shadow:0 0 3px #0a0a14,0 0 7px #0a0a14,0 0 12px #0a0a14}
+.primary,header a,#resume a,#contact a{text-shadow:none}
+main .block{background:linear-gradient(90deg,transparent,rgba(10,10,20,.46) 7%,rgba(10,10,20,.46) 93%,transparent)}
+
+@media(max-width:740px){ .intro:before { left:-14px; right:-14px } }
+.form-group label { text-shadow:0 0 4px var(--bg),0 0 8px var(--bg) }
+body { isolation:isolate }
+#kotlin-network { position:fixed; top:0; left:0; width:100%; height:100%; z-index:-1; display:block; pointer-events:none; opacity:.96 }
+.social { --link-spacing:16px }
+a.profile-link { display:inline-flex; align-items:center; justify-content:center; width:48px; height:48px; border-radius:50%; color:var(--link) }
+a.profile-link svg { width:29px; height:29px; margin:0; fill:currentColor; stroke:none }
+a.profile-link:hover, a.profile-link:focus-visible { background:rgba(155,113,255,.16); color:white }
+article .profile-link { margin:6px 0 0 -7px }
+article .profile-link svg { width:24px; height:24px }
+.footer-tools { display:inline-flex; align-items:center }
+#kotlin-toggle { width:44px; height:44px; display:inline-grid; place-items:center; color:var(--text); margin-right:6px; border-radius:50% }
+#kotlin-toggle:hover { color:var(--link); background:#242039 }
+#kotlin-toggle svg { margin:0; width:20px; height:20px; transform:none }
+@media(max-width:480px){ footer .line { flex-direction:column; row-gap:0 } }
